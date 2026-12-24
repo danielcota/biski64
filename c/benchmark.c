@@ -43,12 +43,12 @@ const __uint128_t pcg128_inc_s   = (((__uint128_t)0x5851F42D4C957F2DULL) << 64) 
 
 // --- Helper Functions ---
 
-inline uint64_t rotateLeft(const uint64_t x, int k) {
+static inline uint64_t rotateLeft(const uint64_t x, int k) {
     return (x << k) | (x >> (64 - k));
 }
 
 
-inline uint64_t rotateRight(const uint64_t x, int k) {
+static inline uint64_t rotateRight(const uint64_t x, int k) {
     return (x >> k) | (x << (64 - k));
 }
 
@@ -68,21 +68,21 @@ double get_time_sec() {
 
 
 // biski64 generator function
-inline uint64_t biski64() {
+static inline uint64_t biski64() {
 
 uint64_t output = mix + loopMix;
 
 uint64_t oldLoopMix = loopMix;
 loopMix = fast_loop ^ mix;
-mix = rotateLeft(mix, 16) + rotateLeft(oldLoopMix, 40);
+mix = rotateLeft(mix, 53) + rotateLeft(oldLoopMix, 22);
 
-fast_loop += 0x9999999999999999;
+fast_loop += 0x9e3779b97f4a7c15ULL;
 
 return output;
 }
 
 
-inline uint64_t wyrand(void) {
+static inline uint64_t wyrand(void) {
     wyrand_seed += 0xa0761d6478bd642fULL;
     __uint128_t t = (__uint128_t)(wyrand_seed ^ 0xe7037ed1a0b428dbULL) * wyrand_seed;
     return (uint64_t)(t >> 64) ^ (uint64_t)t;
@@ -91,7 +91,7 @@ inline uint64_t wyrand(void) {
 
 // sfc64 generator function
 // Credits: Chris Doty-Humphry (PractRand)
-inline uint64_t sfc64(void) {
+static inline uint64_t sfc64(void) {
     uint64_t tmp = sfc_a + sfc_b + sfc_counter++;
     sfc_a = sfc_b ^ (sfc_b >> 11);
     sfc_b = sfc_c + (sfc_c << 3);
@@ -101,7 +101,7 @@ inline uint64_t sfc64(void) {
 
 
 // xoroshiro128++ generator function
-inline uint64_t xoroshiro128pp(void) {
+static inline uint64_t xoroshiro128pp(void) {
     const uint64_t s0 = xoro_s0;
     uint64_t s1 = xoro_s1;
     const uint64_t result = rotateLeft(s0 + s1, 17) + s0;
@@ -114,7 +114,7 @@ inline uint64_t xoroshiro128pp(void) {
 
 // xoshiro256++ generator function
 // Credits: David Blackman and Sebastiano Vigna
-inline uint64_t xoshiro256pp(void) {
+static inline uint64_t xoshiro256pp(void) {
 
     const uint64_t result = rotateLeft(xoro256_s[0] + xoro256_s[3], 23) + xoro256_s[0];
 
@@ -134,7 +134,7 @@ inline uint64_t xoshiro256pp(void) {
 
 
 // PCG XSL RR 128/64 generator function (128-bit state, 64-bit output)
-inline uint64_t pcg128_xsl_rr_64_random(void) {
+static inline uint64_t pcg128_xsl_rr_64_random(void) {
     // LCG step for 128-bit state
     pcg128_state_s = pcg128_state_s * pcg128_mult_s + pcg128_inc_s;
 

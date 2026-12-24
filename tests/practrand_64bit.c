@@ -9,19 +9,19 @@ uint64_t fast_loop;
 uint64_t mix;
 uint64_t loopMix;
 
-uint64_t rotateLeft(unsigned long long x, int k) { return (x << k) | (x >> (64 - k)); }
+static inline uint64_t rotateLeft(uint64_t x, int k) { return (x << k) | (x >> (64 - k)); }
 
 
-// Function that implements the new algorithm and returns raw 64-bit state
-inline uint64_t biski64() {
+// Function that implements the algorithm and returns raw 64-bit output
+static inline uint64_t biski64(void) {
 
 uint64_t output = mix + loopMix;
 
 uint64_t oldLoopMix = loopMix;
 loopMix = fast_loop ^ mix;
-mix = rotateLeft(mix, 16) + rotateLeft(oldLoopMix, 40);
+mix = rotateLeft(mix, 53) + rotateLeft(oldLoopMix, 22);
 
-fast_loop += 0x9999999999999999;
+fast_loop += 0x9e3779b97f4a7c15ULL;
 
 return output;
 }

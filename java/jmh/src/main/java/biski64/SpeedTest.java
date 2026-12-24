@@ -85,8 +85,8 @@ public class SpeedTest {
                 long ignoredOutput = this.mix + this.loopMix; // Use the value
                 long oldLoopMixState = this.loopMix;
                 this.loopMix = this.fastLoop ^ this.mix;
-                this.mix = Long.rotateLeft(this.mix, 16) + Long.rotateLeft(oldLoopMixState, 40);
-                this.fastLoop += 0x9999999999999999L;
+                this.mix = Long.rotateLeft(this.mix, 53) + Long.rotateLeft(oldLoopMixState, 22);
+                this.fastLoop += 0x9e3779b97f4a7c15L;
             }
         }
     }
@@ -203,8 +203,8 @@ public class SpeedTest {
         long output = state.mix + state.loopMix;
         long oldLoopMix = state.loopMix;
         state.loopMix = state.fastLoop ^ state.mix;
-        state.mix = Long.rotateLeft(state.mix, 16) + Long.rotateLeft(oldLoopMix, 40);
-        state.fastLoop += 0x9999999999999999L;
+        state.mix = Long.rotateLeft(state.mix, 53) + Long.rotateLeft(oldLoopMix, 22);
+        state.fastLoop += 0x9e3779b97f4a7c15L;
         bh.consume(output);
     }
 

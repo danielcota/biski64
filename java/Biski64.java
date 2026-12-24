@@ -1,4 +1,3 @@
-import java.math.BigInteger;
 import java.util.random.RandomGenerator;
 
 /**
@@ -6,14 +5,16 @@ import java.util.random.RandomGenerator;
  * with a guaranteed minimum period of 2^64. It is designed for
  * non-cryptographic applications where speed and statistical quality are important.
  * <p>
- * **Important Note on Parallel Usage:** Instances of this class are NOT thread-safe.
+ * <strong>Important Note on Parallel Usage:</strong> Instances of this class are NOT thread-safe.
  * To use this generator in a multi-threaded environment, each thread must have its own
  * distinct instance of {@code Biski64}, initialized as a unique stream.
  */
 public class Biski64 implements RandomGenerator {
+    private static final long WEYL_INC = 0x9e3779b97f4a7c15L;
+
+    protected long fastLoop;
     protected long mix;
     protected long loopMix;
-    protected long fastLoop;
 
     /**
      * Creates a new Biski64 generator for a single stream. The seed is
@@ -41,8 +42,8 @@ public class Biski64 implements RandomGenerator {
      * @throws IllegalArgumentException if stream parameters are invalid.
      */
     public Biski64(int streamIndex, int totalNumStreams) {
-        // Generate a robust initial seed that differs for each stream.
-        long initialSeed = System.nanoTime() ^ Thread.currentThread().threadId() ^ (((long) streamIndex << 32) | totalNumStreams);
+        long initialSeed = System.nanoTime() ^ Thread.currentThread().threadId()
+                ^ (((long) streamIndex << 32) | (totalNumStreams & 0xffffffffL));
         setSeedForStream(initialSeed, streamIndex, totalNumStreams);
     }
 
@@ -58,9 +59,6 @@ public class Biski64 implements RandomGenerator {
         setSeedForStream(seed, streamIndex, totalNumStreams);
     }
 
-    /**
-     * A private helper to warm up the generator by cycling it a few times.
-     */
     private void warmup() {
         for (int i = 0; i < 16; i++) {
             nextLong();
@@ -69,30 +67,33 @@ public class Biski64 implements RandomGenerator {
 
     /**
      * Reseeds this generator for use as a single stream. The three internal
-     * state variables are derived from the given seed.
+     * state variables are derived from the given seed using SplitMix64,
+     * matching the C and Rust reference implementations bit-for-bit.
      *
      * @param seed the initial seed
      */
     public void setSeed(long seed) {
         long seederState = seed;
-        this.mix = splitMix64(seederState);
+        seederState += 0x9e3779b97f4a7c15L;
+        this.fastLoop = splitMix64Mix(seederState);
 
-        seederState = this.mix; // Use output to seed the next state for better mixing
-        this.loopMix = splitMix64(seederState);
+        seederState += 0x9e3779b97f4a7c15L;
+        this.mix = splitMix64Mix(seederState);
 
-        seederState = this.loopMix;
-        this.fastLoop = splitMix64(seederState);
+        seederState += 0x9e3779b97f4a7c15L;
+        this.loopMix = splitMix64Mix(seederState);
 
         warmup();
     }
 
     /**
      * Initializes or reseeds this generator for a specific stream in a
-     * multi-stream environment. This method ensures each stream will produce a
-     * unique, non-overlapping sequence of numbers.
+     * multi-stream environment. Partitions the 2^64 Weyl ring into
+     * {@code totalNumStreams} disjoint arcs so streams cannot collide in state
+     * for {@code floor((2^64 - 1) / totalNumStreams)} outputs.
      *
      * @param seed            The base seed for all streams.
-     * @param streamIndex     The index of this specific stream.
+     * @param streamIndex     The index of this specific stream (0 to totalNumStreams-1).
      * @param totalNumStreams The total number of streams being used.
      * @throws IllegalArgumentException if stream parameters are invalid.
      */
@@ -104,33 +105,21 @@ public class Biski64 implements RandomGenerator {
             throw new IllegalArgumentException("Stream index must be between 0 and totalNumStreams-1.");
         }
 
-        // Initialize mix and loopMix from the base seed.
         long seederState = seed;
-        this.mix = splitMix64(seederState);
-        seederState = this.mix;
+        seederState += 0x9e3779b97f4a7c15L;
+        long baseFastLoop = splitMix64Mix(seederState);
 
-        this.loopMix = splitMix64(seederState);
-        seederState = this.loopMix;
+        seederState += 0x9e3779b97f4a7c15L;
+        this.mix = splitMix64Mix(seederState);
 
-        long baseFastLoop = splitMix64(seederState);
+        seederState += 0x9e3779b97f4a7c15L;
+        this.loopMix = splitMix64Mix(seederState);
+
         if (totalNumStreams > 1) {
-            // Unsigned 2^64-1
-            final BigInteger ULONG_MAX = new BigInteger("FFFFFFFFFFFFFFFF", 16);
-
-            // Represent the increment as a BigInteger to ensure correct multiplication.
-            final BigInteger WEYL_BIG = new BigInteger("9999999999999999", 16);
-
-            // Calculate how many cycles are in each stream's block.
-            BigInteger cyclesPerStream = ULONG_MAX.divide(BigInteger.valueOf(totalNumStreams));
-
-            // Calculate the state offset for this stream: streamIndex * cyclesPerStream * 0x9999999999999999L;
-            BigInteger offset = BigInteger.valueOf(streamIndex).multiply(cyclesPerStream).multiply(WEYL_BIG);
-
-            // Add the offset to the random base value. The final .longValue() correctly
-            // truncates to 64 bits, which is equivalent to modular arithmetic.
-            this.fastLoop = BigInteger.valueOf(baseFastLoop).add(offset).longValue();
+            long cyclesPerStream = Long.divideUnsigned(-1L, totalNumStreams);
+            long offset = (long) streamIndex * cyclesPerStream * WEYL_INC;
+            this.fastLoop = baseFastLoop + offset;
         } else {
-            // If there's only one stream, no offset is needed.
             this.fastLoop = baseFastLoop;
         }
 
@@ -138,21 +127,19 @@ public class Biski64 implements RandomGenerator {
     }
 
     /**
-     * A SplitMix64 helper function to scramble and distribute seed bits.
+     * SplitMix64 output mixer (Stafford variant 13).
      *
-     * @param z The input value.
-     * @return A pseudo-random long derived from the input.
+     * @param z The incremented SplitMix64 state value.
+     * @return A well-mixed 64-bit value.
      */
-    public static long splitMix64(long z) {
-        z = (z ^ (z >>> 30)) * 0xbf58476d1ce4e5b9 L;
-        z = (z ^ (z >>> 27)) * 0x94d049bb133111eb L;
+    public static long splitMix64Mix(long z) {
+        z = (z ^ (z >>> 30)) * 0xbf58476d1ce4e5b9L;
+        z = (z ^ (z >>> 27)) * 0x94d049bb133111ebL;
         return z ^ (z >>> 31);
     }
 
     /**
      * Returns the next pseudorandom {@code long} value from this generator's sequence.
-     * The general contract of {@code nextLong} is that one {@code long}
-     * value is pseudorandomly generated and returned.
      *
      * @return the next pseudorandom {@code long} value
      */
@@ -162,8 +149,8 @@ public class Biski64 implements RandomGenerator {
         final long oldLoopMix = this.loopMix;
 
         this.loopMix = this.fastLoop ^ this.mix;
-        this.mix = Long.rotateLeft(this.mix, 16) + Long.rotateLeft(oldLoopMix, 40);
-        this.fastLoop += 0x9999999999999999 L;
+        this.mix = Long.rotateLeft(this.mix, 53) + Long.rotateLeft(oldLoopMix, 22);
+        this.fastLoop += WEYL_INC;
 
         return output;
     }
@@ -184,43 +171,32 @@ public class Biski64 implements RandomGenerator {
         }
         StringBuilder sb = new StringBuilder(length);
         while (sb.length() < length) {
-            // Generate a random long
             long r = nextLong();
-
-            // toHexString will generate up to 16 hex digits
-            String hex = String.format("%016x", r);
-            sb.append(hex);
+            sb.append(String.format("%016x", r));
         }
-
-        // Ensure exact length, trim if necessary.
         return sb.substring(0, length);
     }
 
     public static void main(String[] args) {
         System.out.println("--- Single Stream Demonstration ---");
-        // Create a generator with a fixed seed for repeatable results.
-        Biski64 rng = new Biski64(12345 L);
+        Biski64 rng = new Biski64(12345L);
         System.out.println("5 random longs from a single stream (Seed: 12345L):");
         for (int i = 0; i < 5; i++) {
-            System.out.println("  " + rng.nextLong());
+            System.out.printf("  %d: %016x%n", i + 1, rng.nextLong());
         }
 
         System.out.println("\n--- Multi-Stream Demonstration ---");
-        final long sharedSeed = 67890 L;
-        final int numStreams = 4;
-        System.out.printf("Generating the first value from %d parallel streams (Shared Seed: %dL):\n", numStreams, sharedSeed);
+        final long sharedSeed = 67890L;
+        final int numStreams = 2;
+        System.out.printf("Generating 3 values from %d parallel streams (Shared Seed: %dL):%n", numStreams, sharedSeed);
 
         Biski64[] streams = new Biski64[numStreams];
         for (int i = 0; i < numStreams; i++) {
             streams[i] = new Biski64(sharedSeed, i, numStreams);
-            // The first value from each stream should be different.
-            System.out.printf("  Stream %d: %d\n", i, streams[i].nextLong());
         }
-
-        System.out.println("\nTo show the streams continue independently:");
-        // Generate another number from the first stream.
-        System.out.printf("  Next value from Stream 0: %d\n", streams[0].nextLong());
-        // Generate another number from the second stream.
-        System.out.printf("  Next value from Stream 1: %d\n", streams[1].nextLong());
+        for (int i = 0; i < 3; i++) {
+            System.out.printf("  Stream 0: %016x | Stream 1: %016x%n",
+                    streams[0].nextLong(), streams[1].nextLong());
+        }
     }
 }

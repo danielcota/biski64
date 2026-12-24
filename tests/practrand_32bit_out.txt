@@ -1,109 +1,110 @@
-[32-bit state variables, r1=8, r2=20]
+[32-bit state variables, r1=27, r2=10, weyl=0x9e3779b9]
 
-RNG_test using PractRand version 0.94
+RNG_test using PractRand version 0.96
 RNG = RNG_stdin32, seed = unknown
 test set = core, folding = standard (32 bit)
 
 rng=RNG_stdin32, seed=unknown
 length= 8 megabytes (2^23 bytes), time= 0.1 seconds
-  Test Name                         Raw       Processed     Evaluation
-  [Low1/32]DC6-9x1Bytes-1           R=  +6.0  p =  3.0e-3   unusual          
-  ...and 105 test result(s) without anomalies
+  no anomalies in 107 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 16 megabytes (2^24 bytes), time= 0.4 seconds
-  no anomalies in 118 test result(s)
+length= 16 megabytes (2^24 bytes), time= 0.3 seconds
+  no anomalies in 116 test result(s)
 
 rng=RNG_stdin32, seed=unknown
 length= 32 megabytes (2^25 bytes), time= 0.6 seconds
-  no anomalies in 128 test result(s)
+  no anomalies in 125 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 64 megabytes (2^26 bytes), time= 0.9 seconds
-  no anomalies in 140 test result(s)
+length= 64 megabytes (2^26 bytes), time= 1.1 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  [Low1/32]BCFN(2+3,13-7U)          R= +15.0  p =  3.8e-5   unusual          
+  ...and 134 test result(s) without anomalies
 
 rng=RNG_stdin32, seed=unknown
-length= 128 megabytes (2^27 bytes), time= 1.3 seconds
-  no anomalies in 154 test result(s)
+length= 128 megabytes (2^27 bytes), time= 1.5 seconds
+  no anomalies in 146 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 256 megabytes (2^28 bytes), time= 2.0 seconds
-  no anomalies in 165 test result(s)
+length= 256 megabytes (2^28 bytes), time= 2.2 seconds
+  no anomalies in 156 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 512 megabytes (2^29 bytes), time= 2.9 seconds
-  no anomalies in 178 test result(s)
+length= 512 megabytes (2^29 bytes), time= 3.2 seconds
+  no anomalies in 167 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 1 gigabyte (2^30 bytes), time= 4.5 seconds
-  no anomalies in 192 test result(s)
+length= 1 gigabyte (2^30 bytes), time= 4.9 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  Gap-16:B                          R=  +4.6  p =  7.6e-4   unusual          
+  ...and 177 test result(s) without anomalies
 
 rng=RNG_stdin32, seed=unknown
-length= 2 gigabytes (2^31 bytes), time= 7.6 seconds
-  no anomalies in 204 test result(s)
+length= 2 gigabytes (2^31 bytes), time= 8.4 seconds
+  no anomalies in 189 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 4 gigabytes (2^32 bytes), time= 13.6 seconds
-  no anomalies in 216 test result(s)
+length= 4 gigabytes (2^32 bytes), time= 15.5 seconds
+  no anomalies in 199 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 8 gigabytes (2^33 bytes), time= 25.8 seconds
-  no anomalies in 229 test result(s)
+length= 8 gigabytes (2^33 bytes), time= 28.7 seconds
+  no anomalies in 209 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 16 gigabytes (2^34 bytes), time= 50.0 seconds
-  Test Name                         Raw       Processed     Evaluation
-  [Low8/32]DC6-9x1Bytes-1           R=  -5.1  p =1-1.8e-3   unusual          
-  ...and 239 test result(s) without anomalies
+length= 16 gigabytes (2^34 bytes), time= 55.4 seconds
+  no anomalies in 219 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 32 gigabytes (2^35 bytes), time= 97.3 seconds
-  no anomalies in 251 test result(s)
+length= 32 gigabytes (2^35 bytes), time= 107 seconds
+  no anomalies in 228 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 64 gigabytes (2^36 bytes), time= 194 seconds
+length= 64 gigabytes (2^36 bytes), time= 211 seconds
+  no anomalies in 237 test result(s)
+
+rng=RNG_stdin32, seed=unknown
+length= 128 gigabytes (2^37 bytes), time= 414 seconds
+  no anomalies in 246 test result(s)
+
+rng=RNG_stdin32, seed=unknown
+length= 256 gigabytes (2^38 bytes), time= 818 seconds
+  no anomalies in 255 test result(s)
+
+rng=RNG_stdin32, seed=unknown
+length= 512 gigabytes (2^39 bytes), time= 1628 seconds
   no anomalies in 263 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 128 gigabytes (2^37 bytes), time= 389 seconds
-  no anomalies in 273 test result(s)
+length= 1 terabyte (2^40 bytes), time= 3243 seconds
+  no anomalies in 271 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 256 gigabytes (2^38 bytes), time= 774 seconds
-  no anomalies in 284 test result(s)
+length= 2 terabytes (2^41 bytes), time= 9647 seconds
+  no anomalies in 278 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 512 gigabytes (2^39 bytes), time= 1570 seconds
-  no anomalies in 295 test result(s)
+length= 4 terabytes (2^42 bytes), time= 16121 seconds
+  no anomalies in 285 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 1 terabyte (2^40 bytes), time= 3136 seconds
+length= 8 terabytes (2^43 bytes), time= 28627 seconds
+  no anomalies in 292 test result(s)
+
+rng=RNG_stdin32, seed=unknown
+length= 16 terabytes (2^44 bytes), time= 53673 seconds
+  no anomalies in 298 test result(s)
+
+rng=RNG_stdin32, seed=unknown
+length= 32 terabytes (2^45 bytes), time= 103737 seconds
   no anomalies in 304 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 2 terabytes (2^41 bytes), time= 6221 seconds
-  no anomalies in 313 test result(s)
+length= 64 terabytes (2^46 bytes), time= 205282 seconds
+  no anomalies in 309 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 4 terabytes (2^42 bytes), time= 12372 seconds
-  no anomalies in 323 test result(s)
+length= 128 terabytes (2^47 bytes), time= 378416 seconds
+  no anomalies in 314 test result(s)
 
-rng=RNG_stdin32, seed=unknown
-length= 8 terabytes (2^43 bytes), time= 24818 seconds
-  no anomalies in 331 test result(s)
-
-rng=RNG_stdin32, seed=unknown
-length= 16 terabytes (2^44 bytes), time= 48914 seconds
-  no anomalies in 339 test result(s)
-
-rng=RNG_stdin32, seed=unknown
-length= 32 terabytes (2^45 bytes), time= 97412 seconds
-  no anomalies in 347 test result(s)
-
-rng=RNG_stdin32, seed=unknown
-length= 64 terabytes (2^46 bytes), time= 193977 seconds
-  no anomalies in 352 test result(s)
-
-rng=RNG_stdin32, seed=unknown
-length= 128 terabytes (2^47 bytes), time= 387356 seconds
-  no anomalies in 358 test result(s)

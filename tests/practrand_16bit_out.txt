@@ -1,6 +1,6 @@
-[16-bit state variables, r1=4, r2=9]
+[16-bit state variables, r1=12, r2=5, weyl=0x9e37]
 
-RNG_test using PractRand version 0.94
+RNG_test using PractRand version 0.96
 RNG = RNG_stdin16, seed = unknown
 test set = core, folding = standard (16 bit)
 
@@ -9,77 +9,67 @@ length= 8 megabytes (2^23 bytes), time= 0.1 seconds
   no anomalies in 110 test result(s)
 
 rng=RNG_stdin16, seed=unknown
-length= 16 megabytes (2^24 bytes), time= 0.4 seconds
-  no anomalies in 121 test result(s)
+length= 16 megabytes (2^24 bytes), time= 0.3 seconds
+  no anomalies in 119 test result(s)
 
 rng=RNG_stdin16, seed=unknown
 length= 32 megabytes (2^25 bytes), time= 0.6 seconds
-  no anomalies in 132 test result(s)
+  no anomalies in 128 test result(s)
 
 rng=RNG_stdin16, seed=unknown
-length= 64 megabytes (2^26 bytes), time= 1.0 seconds
-  no anomalies in 144 test result(s)
+length= 64 megabytes (2^26 bytes), time= 0.9 seconds
+  no anomalies in 138 test result(s)
 
 rng=RNG_stdin16, seed=unknown
-length= 128 megabytes (2^27 bytes), time= 1.7 seconds
-  no anomalies in 156 test result(s)
+length= 128 megabytes (2^27 bytes), time= 1.4 seconds
+  no anomalies in 148 test result(s)
 
 rng=RNG_stdin16, seed=unknown
-length= 256 megabytes (2^28 bytes), time= 2.6 seconds
-  no anomalies in 169 test result(s)
+length= 256 megabytes (2^28 bytes), time= 2.1 seconds
+  no anomalies in 159 test result(s)
 
 rng=RNG_stdin16, seed=unknown
-length= 512 megabytes (2^29 bytes), time= 4.1 seconds
-  no anomalies in 183 test result(s)
+length= 512 megabytes (2^29 bytes), time= 3.2 seconds
+  no anomalies in 171 test result(s)
 
 rng=RNG_stdin16, seed=unknown
-length= 1 gigabyte (2^30 bytes), time= 6.8 seconds
-  no anomalies in 196 test result(s)
+length= 1 gigabyte (2^30 bytes), time= 5.1 seconds
+  no anomalies in 182 test result(s)
 
 rng=RNG_stdin16, seed=unknown
-length= 2 gigabytes (2^31 bytes), time= 11.8 seconds
-  no anomalies in 209 test result(s)
+length= 2 gigabytes (2^31 bytes), time= 8.7 seconds
+  no anomalies in 193 test result(s)
 
 rng=RNG_stdin16, seed=unknown
-length= 4 gigabytes (2^32 bytes), time= 21.7 seconds
-  no anomalies in 221 test result(s)
+length= 4 gigabytes (2^32 bytes), time= 15.7 seconds
+  no anomalies in 203 test result(s)
 
 rng=RNG_stdin16, seed=unknown
-length= 8 gigabytes (2^33 bytes), time= 41.7 seconds
-  no anomalies in 233 test result(s)
+length= 8 gigabytes (2^33 bytes), time= 29.1 seconds
+  no anomalies in 213 test result(s)
 
 rng=RNG_stdin16, seed=unknown
-length= 16 gigabytes (2^34 bytes), time= 81.5 seconds
-  no anomalies in 244 test result(s)
+length= 16 gigabytes (2^34 bytes), time= 56.3 seconds
+  no anomalies in 222 test result(s)
 
 rng=RNG_stdin16, seed=unknown
-length= 32 gigabytes (2^35 bytes), time= 161 seconds
-  no anomalies in 255 test result(s)
+length= 32 gigabytes (2^35 bytes), time= 109 seconds
+  no anomalies in 231 test result(s)
 
 rng=RNG_stdin16, seed=unknown
-length= 64 gigabytes (2^36 bytes), time= 326 seconds
-  no anomalies in 266 test result(s)
+length= 64 gigabytes (2^36 bytes), time= 207 seconds
+  no anomalies in 240 test result(s)
 
 rng=RNG_stdin16, seed=unknown
-length= 128 gigabytes (2^37 bytes), time= 654 seconds
-  Test Name                         Raw       Processed     Evaluation
-  DC6-9x1Bytes-1                    R=  +8.1  p =  1.1e-3   unusual          
-  ...and 276 test result(s) without anomalies
+length= 128 gigabytes (2^37 bytes), time= 408 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  BDayS2(4,24)[64+3]                R=  +7.4  p =  4.7e-11   VERY SUSPICIOUS 
+  ...and 248 test result(s) without anomalies
 
 rng=RNG_stdin16, seed=unknown
-length= 256 gigabytes (2^38 bytes), time= 1300 seconds
-  Test Name                         Raw       Processed     Evaluation
-  DC6-9x1Bytes-1                    R= +10.3  p =  2.0e-4   mildly suspicious
-  ...and 287 test result(s) without anomalies
+length= 256 gigabytes (2^38 bytes), time= 818 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  DC6-9x1Bytes-1                    R=  +6.1  p =  7.7e-4   unusual          
+  BDayS2(4,24)[64+4]                R= +15.2  p =  7.8e-40    FAIL !!!       
+  ...and 256 test result(s) without anomalies
 
-rng=RNG_stdin16, seed=unknown
-length= 512 gigabytes (2^39 bytes), time= 2623 seconds
-  Test Name                         Raw       Processed     Evaluation
-  DC6-9x1Bytes-1                    R= +19.3  p =  1.4e-7   very suspicious  
-  ...and 297 test result(s) without anomalies
-
-rng=RNG_stdin16, seed=unknown
-length= 1 terabyte (2^40 bytes), time= 5240 seconds
-  Test Name                         Raw       Processed     Evaluation
-  DC6-9x1Bytes-1                    R= +37.8  p =  6.0e-14    FAIL           
-  ...and 307 test result(s) without anomalies

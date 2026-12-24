@@ -1,91 +1,94 @@
-[64-bit state variables, r1=16, r2=40]
+[64-bit state variables, r1=53, r2=22, weyl=0x9e3779b97f4a7c15]
 
-
-RNG_test using PractRand version 0.94
+RNG_test using PractRand version 0.96
 RNG = RNG_stdin64, seed = unknown
 test set = core, folding = standard (64 bit)
 
 rng=RNG_stdin64, seed=unknown
-length= 128 megabytes (2^27 bytes), time= 0.9 seconds
-  no anomalies in 193 test result(s)
+length= 128 megabytes (2^27 bytes), time= 0.5 seconds
+  no anomalies in 185 test result(s)
 
 rng=RNG_stdin64, seed=unknown
-length= 256 megabytes (2^28 bytes), time= 2.0 seconds
-  no anomalies in 210 test result(s)
+length= 256 megabytes (2^28 bytes), time= 1.3 seconds
+  no anomalies in 199 test result(s)
 
 rng=RNG_stdin64, seed=unknown
-length= 512 megabytes (2^29 bytes), time= 3.8 seconds
-  no anomalies in 226 test result(s)
+length= 512 megabytes (2^29 bytes), time= 2.3 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  [Low4/64]Gap-16:A                 R=  -4.0  p =1-6.4e-4   unusual          
+  ...and 212 test result(s) without anomalies
 
 rng=RNG_stdin64, seed=unknown
-length= 1 gigabyte (2^30 bytes), time= 7.5 seconds
-  no anomalies in 243 test result(s)
+length= 1 gigabyte (2^30 bytes), time= 4.2 seconds
+  no anomalies in 227 test result(s)
 
 rng=RNG_stdin64, seed=unknown
-length= 2 gigabytes (2^31 bytes), time= 14.7 seconds
-  no anomalies in 261 test result(s)
+length= 2 gigabytes (2^31 bytes), time= 7.9 seconds
+  no anomalies in 242 test result(s)
 
 rng=RNG_stdin64, seed=unknown
-length= 4 gigabytes (2^32 bytes), time= 28.4 seconds
-  no anomalies in 277 test result(s)
+length= 4 gigabytes (2^32 bytes), time= 15.3 seconds
+  no anomalies in 256 test result(s)
 
 rng=RNG_stdin64, seed=unknown
-length= 8 gigabytes (2^33 bytes), time= 56.6 seconds
-  no anomalies in 294 test result(s)
+length= 8 gigabytes (2^33 bytes), time= 28.9 seconds
+  no anomalies in 270 test result(s)
 
 rng=RNG_stdin64, seed=unknown
-length= 16 gigabytes (2^34 bytes), time= 112 seconds
-  no anomalies in 310 test result(s)
+length= 16 gigabytes (2^34 bytes), time= 56.7 seconds
+  no anomalies in 283 test result(s)
 
 rng=RNG_stdin64, seed=unknown
-length= 32 gigabytes (2^35 bytes), time= 221 seconds
-  no anomalies in 325 test result(s)
+length= 32 gigabytes (2^35 bytes), time= 110 seconds
+  no anomalies in 296 test result(s)
 
 rng=RNG_stdin64, seed=unknown
-length= 64 gigabytes (2^36 bytes), time= 442 seconds
-  no anomalies in 340 test result(s)
+length= 64 gigabytes (2^36 bytes), time= 217 seconds
+  no anomalies in 308 test result(s)
 
 rng=RNG_stdin64, seed=unknown
-length= 128 gigabytes (2^37 bytes), time= 884 seconds
-  no anomalies in 355 test result(s)
+length= 128 gigabytes (2^37 bytes), time= 427 seconds
+  no anomalies in 320 test result(s)
 
 rng=RNG_stdin64, seed=unknown
-length= 256 gigabytes (2^38 bytes), time= 1769 seconds
-  no anomalies in 369 test result(s)
+length= 256 gigabytes (2^38 bytes), time= 849 seconds
+  no anomalies in 332 test result(s)
 
 rng=RNG_stdin64, seed=unknown
-length= 512 gigabytes (2^39 bytes), time= 3567 seconds
+length= 512 gigabytes (2^39 bytes), time= 1682 seconds
+  no anomalies in 343 test result(s)
+
+rng=RNG_stdin64, seed=unknown
+length= 1 terabyte (2^40 bytes), time= 3348 seconds
+  no anomalies in 354 test result(s)
+
+rng=RNG_stdin64, seed=unknown
+length= 2 terabytes (2^41 bytes), time= 9823 seconds
+  no anomalies in 364 test result(s)
+
+rng=RNG_stdin64, seed=unknown
+length= 4 terabytes (2^42 bytes), time= 16450 seconds
+  no anomalies in 374 test result(s)
+
+rng=RNG_stdin64, seed=unknown
+length= 8 terabytes (2^43 bytes), time= 29240 seconds
   no anomalies in 383 test result(s)
 
 rng=RNG_stdin64, seed=unknown
-length= 1 terabyte (2^40 bytes), time= 7180 seconds
-  no anomalies in 397 test result(s)
+length= 16 terabytes (2^44 bytes), time= 54863 seconds
+  no anomalies in 392 test result(s)
 
 rng=RNG_stdin64, seed=unknown
-length= 2 terabytes (2^41 bytes), time= 14147 seconds
-  no anomalies in 409 test result(s)
+length= 32 terabytes (2^45 bytes), time= 106035 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  Gap-16:B                          R=  +4.8  p =  5.3e-4   unusual          
+  ...and 399 test result(s) without anomalies
 
 rng=RNG_stdin64, seed=unknown
-length= 4 terabytes (2^42 bytes), time= 28504 seconds
-  no anomalies in 422 test result(s)
+length= 64 terabytes (2^46 bytes), time= 209572 seconds
+  no anomalies in 407 test result(s)
 
 rng=RNG_stdin64, seed=unknown
-length= 8 terabytes (2^43 bytes), time= 56584 seconds
-  no anomalies in 434 test result(s)
-
-rng=RNG_stdin64, seed=unknown
-length= 16 terabytes (2^44 bytes), time= 112598 seconds
-  no anomalies in 445 test result(s)
-
-rng=RNG_stdin64, seed=unknown
-length= 32 terabytes (2^45 bytes), time= 225174 seconds
-  no anomalies in 455 test result(s)
-
-rng=RNG_stdin64, seed=unknown
-length= 64 terabytes (2^46 bytes), time= 449866 seconds
-  no anomalies in 464 test result(s)
-
-rng=RNG_stdin64, seed=unknown
-length= 128 terabytes (2^47 bytes), time= 899958 seconds
-  no anomalies in 472 test result(s)
+length= 128 terabytes (2^47 bytes), time= 385418 seconds
+  no anomalies in 414 test result(s)
 
