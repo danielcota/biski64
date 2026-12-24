@@ -194,7 +194,7 @@ sfc64, 70 failed subtests (out of 25400 total)
   1 subtest failed THREE times
   12 subtests failed twice
 
-xoshiro128++, 54 failed subtests (out of 25400 total)
+xoroshiro128++, 54 failed subtests (out of 25400 total)
   1 subtest failed FOUR times
   4 subtests failed twice
 
